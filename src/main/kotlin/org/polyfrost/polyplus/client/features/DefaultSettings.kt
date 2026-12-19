@@ -335,6 +335,7 @@ object DefaultSettings {
             val task = iterator.next()
             when {
                 task.id in applied -> iterator.remove()
+
                 isPresent(task) -> {
                     if (attempt(task.label, task.apply)) {
                         applied += task.id
@@ -342,6 +343,7 @@ object DefaultSettings {
                     }
                     iterator.remove()
                 }
+
                 !task.retryable || ++task.attempts > RETRY_SCAN_LIMIT -> iterator.remove()
             }
         }
