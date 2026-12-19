@@ -1,7 +1,7 @@
 package org.polyfrost.polyplus.mixin.compat.argentum;
 
 //? if = 1.8.9 {
-/*import com.llamalad7.mixinextras.injector.WrapWithCondition;
+/*import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.client.render.block.entity.BlockEntityRenderDispatcher;
 import org.polyfrost.polyplus.client.lobby.LobbyScene;
