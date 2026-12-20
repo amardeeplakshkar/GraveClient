@@ -2,7 +2,7 @@ package org.polyfrost.polyplus.mixin.client.lobby;
 
 //? if = 1.8.9 {
 /*import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
-import net.minecraft.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.client.render.block.entity.BlockEntityRenderDispatcher;
 import net.minecraft.client.renderer.LevelRenderer;
 import org.polyfrost.polyplus.client.lobby.LobbyLegacyRender;
@@ -24,7 +24,7 @@ public class MixinWorldRenderer {
         if (LobbyScene.terrainActive()) LobbyLegacyRender.unbindTerrain();
     }
 
-    @WrapWithCondition(method = "renderEntities", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/block/entity/BlockEntityRenderDispatcher;render(Lnet/minecraft/block/entity/BlockEntity;FI)V"))
+    @WrapWithCondition(method = "renderEntities", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/block/entity/BlockEntityRenderDispatcher;render(Lnet/minecraft/world/level/block/entity/BlockEntity;FI)V"))
     private boolean polyplus$hideUnrevealed(BlockEntityRenderDispatcher dispatcher, BlockEntity blockEntity, float tickDelta, int progress) {
         return !LobbyScene.unrevealed(blockEntity.getPos().getX(), blockEntity.getPos().getZ());
     }

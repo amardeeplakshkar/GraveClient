@@ -2,7 +2,7 @@ package org.polyfrost.polyplus.mixin.compat.argentum;
 
 //? if = 1.8.9 {
 /*import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
-import net.minecraft.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.client.render.block.entity.BlockEntityRenderDispatcher;
 import org.polyfrost.polyplus.client.lobby.LobbyScene;
 import org.spongepowered.asm.mixin.Mixin;
@@ -16,7 +16,7 @@ public class MixinCeleritasBlockEntityLobby {
             method = "renderBlockEntityList(Ljava/util/List;Ljava/lang/Float;)V",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/render/block/entity/BlockEntityRenderDispatcher;render(Lnet/minecraft/block/entity/BlockEntity;FI)V",
+                    target = "Lnet/minecraft/client/render/block/entity/BlockEntityRenderDispatcher;render(Lnet/minecraft/world/level/block/entity/BlockEntity;FI)V",
                     remap = true
             ),
             remap = false,
