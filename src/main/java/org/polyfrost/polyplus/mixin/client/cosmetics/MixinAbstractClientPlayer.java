@@ -206,10 +206,9 @@ public abstract class MixinAbstractClientPlayer extends Player implements Player
         return info == null || MojangSkinService.isStaleLocalSkin(playerId, info.getSkinTexture().toString()) ? skin : null;
     }
 
-    @WrapMethod(method = "getFovModifier")
-    private float polyplus$disableDynamicFov(Operation<Float> original) {
-        if (!PolyPlusConfig.getDynamicFov()) return 1.0F;
-        return original.call();
+    @Inject(method = "getFovModifier", at = @At("HEAD"), cancellable = true)
+    private void polyplus$disableDynamicFov(CallbackInfoReturnable<Float> cir) {
+        if (!PolyPlusConfig.getDynamicFov()) cir.setReturnValue(1.0F);
     }
 }
 *///?}
