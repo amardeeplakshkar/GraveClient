@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - PolyPlus requires Fabric Loader 0.19.5 or newer (0.20.1 on 26.4) and at least the Fabric API version it was built against
 
 ### Fixed
+
 - StreamHider no longer hides the server, your location or chat by default in OneConfig profiles. Profiles where you changed StreamHider's settings stay as they are
 
 ## [2.7.12] - 2026-12-22
