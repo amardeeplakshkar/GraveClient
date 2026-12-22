@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - StreamHider no longer hides the server, your location or chat by default in OneConfig profiles. Profiles where you changed StreamHider's settings stay as they are
 - EvergreenHUD's media buttons no longer block clicks on the main menu and lobby while the media card is hidden behind them
+- Lights in the lobby update properly on 1.8.9 with PolyFullBright 1.1.1 or newer
 
 ## [2.7.12] - 2026-12-22
 
