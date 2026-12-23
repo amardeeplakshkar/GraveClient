@@ -24,7 +24,7 @@ param(
     [int]$IntervalSeconds = 5,
     [int]$WaitSeconds = 120,
     [switch]$Minidump,
-    [string]$OutDir = (Join-Path ([Environment]::GetFolderPath('Desktop')) ('polyplus-freeze-' + (Get-Date -Format 'yyyyMMdd-HHmmss')))
+    [string]$OutDir = (Join-Path ([Environment]::GetFolderPath('Desktop')) ('graveclient-freeze-' + (Get-Date -Format 'yyyyMMdd-HHmmss')))
 )
 
 $ErrorActionPreference = 'Stop'

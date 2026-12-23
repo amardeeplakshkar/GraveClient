@@ -1,6 +1,6 @@
 // Emoji asset generator for PolyPlus chat emoji.
 //
-// Produces (into src/main/resources/assets/polyplus):
+// Produces (into src/main/resources/assets/graveclient):
 //   font/emoji.json                - MC bitmap font provider (PUA codepoints -> atlas)
 //   textures/emoji/emoji_0.png     - the packed atlas
 //   emoji/shortcodes.json          - { alias -> PUA glyph string } consumed by EmojiRegistry
@@ -29,7 +29,7 @@ const EMOJIBASE_SHORTCODES = ['joypixels', 'github'].map((preset) =>
 const OUT_ASSETS = path.resolve(HERE, '..', '..', 'src', 'main', 'resources', 'assets', 'polyplus');
 const OUT_FONT = path.join(OUT_ASSETS, 'font', 'emoji.json');
 // MC prepends "textures/" to a bitmap provider's `file`, so the atlas must live
-// under assets/polyplus/textures/. shortcodes.json is our own data file (loaded
+// under assets/graveclient/textures/. shortcodes.json is our own data file (loaded
 // from the classpath by EmojiRegistry), so it can live anywhere.
 const OUT_ATLAS = path.join(OUT_ASSETS, 'textures', 'emoji', 'emoji_0.png');
 const OUT_EMOJI_DIR = path.join(OUT_ASSETS, 'emoji');
@@ -38,7 +38,7 @@ const OUT_SHORTCODES_EXTRA = path.join(OUT_EMOJI_DIR, 'shortcodes_extra.json');
 const OUT_UNICODE = path.join(OUT_EMOJI_DIR, 'unicode.json');
 const OUT_LEGACY_FONT = path.resolve(OUT_ASSETS, '..', 'minecraft', 'font', 'default.json');
 const BADGE_FONT = path.join(OUT_ASSETS, 'font', 'badge.json');
-const FONT_FILE_REF = 'polyplus:emoji/emoji_0.png'; // resolves to textures/emoji/emoji_0.png
+const FONT_FILE_REF = 'graveclient:emoji/emoji_0.png'; // resolves to textures/emoji/emoji_0.png
 
 // --- atlas / font tuning ---------------------------------------------------
 const CELL = 48;        // source cell size in the atlas (px)

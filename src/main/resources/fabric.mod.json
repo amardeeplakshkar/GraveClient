@@ -6,28 +6,26 @@
     "icon": "icon.png",
     "description": "${mod_description}",
     "authors": [
+        "amardeeplakshkar",
         "Polyfrost"
     ],
     "environment": "client",
     "entrypoints": {
         "preLaunch": [
-            "org.polyfrost.polyplus.PolyPlusPreLaunch"
+            "io.github.amardeeplakshkar.graveclient.PolyPlusPreLaunch"
         ],
         "client": [
-            "org.polyfrost.polyplus.PolyPlusEntrypoint"
-        ],
-        "voicechat": [
-            "org.polyfrost.polyplus.client.network.p2p.P2PVoicechatPlugin"
+            "io.github.amardeeplakshkar.graveclient.PolyPlusEntrypoint"
         ],
         "debugify": [
-            "org.polyfrost.polyplus.compat.DebugifyBannableFixes"
+            "io.github.amardeeplakshkar.graveclient.compat.DebugifyBannableFixes"
         ],
         "mixinsquared": [
-            "org.polyfrost.polyplus.compat.RrlsMixinCanceller"
+            "io.github.amardeeplakshkar.graveclient.compat.RrlsMixinCanceller"
         ]
     },
     "languageAdapters": {
-        "polyplus-early": "org.polyfrost.polyplus.compat.EarlyConfigAdapter"
+        "graveclient-early": "io.github.amardeeplakshkar.graveclient.compat.EarlyConfigAdapter"
     },
     "mixins": [
         "mixins.${mod_id}.json"
@@ -52,6 +50,6 @@
         "rrls": "*"
     },
     "custom": {
-        "polyplus:menu_api": 1
+        "graveclient:menu_api": 1
     }
 }

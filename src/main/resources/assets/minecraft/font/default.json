@@ -2,7 +2,7 @@
   "providers": [
     {
       "type": "bitmap",
-      "file": "polyplus:badge_font.png",
+      "file": "graveclient:badge_font.png",
       "ascent": 7,
       "height": 8,
       "chars": [
@@ -17,7 +17,7 @@
     },
     {
       "type": "bitmap",
-      "file": "polyplus:emoji/emoji_0.png",
+      "file": "graveclient:emoji/emoji_0.png",
       "ascent": 8,
       "height": 9,
       "chars": [

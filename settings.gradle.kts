@@ -47,4 +47,4 @@ stonecutter.create(rootProject) {
     vcsVersion = "26.4-fabric"
 }
 
-rootProject.name = "PolyPlus"
+rootProject.name = "GraveClient"

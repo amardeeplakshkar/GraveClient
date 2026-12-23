@@ -1,0 +1,74 @@
+{
+  "lobby/startup": {
+    "sounds": [
+      {
+        "name": "graveclient:lobby/startup",
+        "stream": false
+      }
+    ]
+  },
+  "lobby/day": {
+    "sounds": [
+      {
+        "name": "graveclient:lobby/day",
+        "stream": true
+      }
+    ]
+  },
+  "lobby/night": {
+    "sounds": [
+      {
+        "name": "graveclient:lobby/night",
+        "stream": true
+      }
+    ]
+  },
+  "lobby/golden": {
+    "sounds": [
+      {
+        "name": "graveclient:lobby/golden",
+        "stream": true
+      }
+    ]
+  },
+  "lobby/aurora": {
+    "sounds": [
+      {
+        "name": "graveclient:lobby/aurora",
+        "stream": true
+      }
+    ]
+  },
+  "lobby/interior_building": {
+    "sounds": [
+      {
+        "name": "graveclient:lobby/interior_building",
+        "stream": true
+      }
+    ]
+  },
+  "lobby/interior_cave": {
+    "sounds": [
+      {
+        "name": "graveclient:lobby/interior_cave",
+        "stream": true
+      }
+    ]
+  },
+  "lobby/nether": {
+    "sounds": [
+      {
+        "name": "graveclient:lobby/nether",
+        "stream": true
+      }
+    ]
+  },
+  "lobby/the_end": {
+    "sounds": [
+      {
+        "name": "graveclient:lobby/the_end",
+        "stream": true
+      }
+    ]
+  }
+}

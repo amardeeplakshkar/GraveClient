@@ -9,22 +9,22 @@ stonecutter handlers {
 }
 
 val legacyImports = mapOf(
-    "net.minecraft.client.resources.language.I18n" to "org.polyfrost.polyplus.client.lobby.LobbyI18n as I18n",
+    "net.minecraft.client.resources.language.I18n" to "io.github.amardeeplakshkar.graveclient.client.lobby.LobbyI18n as I18n",
     "com.mojang.blaze3d.platform.NativeImage" to "org.polyfrost.oneconfig.internal.legacy.NativeImage",
-    "net.minecraft.client.multiplayer.ServerData" to "org.polyfrost.polyplus.client.lobby.LobbyServerData as ServerData",
-    "net.minecraft.client.multiplayer.ServerList" to "org.polyfrost.polyplus.client.lobby.LobbyServerList as ServerList",
-    "net.minecraft.client.multiplayer.ServerStatusPinger" to "org.polyfrost.polyplus.client.lobby.LobbyServerPinger as ServerStatusPinger",
-    "net.minecraft.client.multiplayer.resolver.ServerAddress" to "org.polyfrost.polyplus.client.lobby.LobbyServerAddress as ServerAddress",
-    "net.minecraft.network.chat.CommonComponents" to "org.polyfrost.polyplus.client.lobby.LobbyCommonComponents as CommonComponents",
-    "org.polyfrost.oneconfig.internal.legacy.chat.CommonComponents" to "org.polyfrost.polyplus.client.lobby.LobbyCommonComponents as CommonComponents",
+    "net.minecraft.client.multiplayer.ServerData" to "io.github.amardeeplakshkar.graveclient.client.lobby.LobbyServerData as ServerData",
+    "net.minecraft.client.multiplayer.ServerList" to "io.github.amardeeplakshkar.graveclient.client.lobby.LobbyServerList as ServerList",
+    "net.minecraft.client.multiplayer.ServerStatusPinger" to "io.github.amardeeplakshkar.graveclient.client.lobby.LobbyServerPinger as ServerStatusPinger",
+    "net.minecraft.client.multiplayer.resolver.ServerAddress" to "io.github.amardeeplakshkar.graveclient.client.lobby.LobbyServerAddress as ServerAddress",
+    "net.minecraft.network.chat.CommonComponents" to "io.github.amardeeplakshkar.graveclient.client.lobby.LobbyCommonComponents as CommonComponents",
+    "org.polyfrost.oneconfig.internal.legacy.chat.CommonComponents" to "io.github.amardeeplakshkar.graveclient.client.lobby.LobbyCommonComponents as CommonComponents",
     "net.minecraft.util.StringDecomposer" to "org.polyfrost.oneconfig.internal.legacy.chat.StringDecomposer",
     "net.minecraft.client.gui.screens.options.OptionsScreen" to "net.minecraft.client.gui.screen.menu.options.OptionsScreen",
     "net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen" to "net.minecraft.client.gui.screen.menu.multiplayer.MultiplayerScreen as JoinMultiplayerScreen",
     "net.minecraft.client.gui.screens.worldselection.SelectWorldScreen" to "net.minecraft.client.gui.screen.menu.world.SelectWorldScreen",
     "net.minecraft.client.gui.screens.worldselection.CreateWorldScreen" to "net.minecraft.client.gui.screen.menu.world.CreateWorldScreen",
     "net.minecraft.world.level.GameType" to "net.minecraft.world.WorldSettings.GameMode as GameType",
-    "net.minecraft.world.level.storage.LevelSummary" to "org.polyfrost.polyplus.client.lobby.LobbyLevelSummary as LevelSummary",
-    "net.minecraft.client.server.LanServerDetection" to "org.polyfrost.polyplus.client.lobby.LobbyLan as LanServerDetection",
+    "net.minecraft.world.level.storage.LevelSummary" to "io.github.amardeeplakshkar.graveclient.client.lobby.LobbyLevelSummary as LevelSummary",
+    "net.minecraft.client.server.LanServerDetection" to "io.github.amardeeplakshkar.graveclient.client.lobby.LobbyLan as LanServerDetection",
     "net.minecraft.world.phys.Vec3" to "net.minecraft.util.math.Vec3d as Vec3",
     "net.minecraft.client.multiplayer.ClientLevel" to "net.minecraft.client.world.ClientWorld as ClientLevel",
     "net.minecraft.client.multiplayer.ClientPacketListener" to "net.minecraft.client.network.handler.ClientPlayNetworkHandler as ClientPacketListener",
@@ -40,16 +40,16 @@ val legacyImports = mapOf(
     "net.minecraft.world.level.chunk.LevelChunkSection" to "net.minecraft.world.chunk.WorldChunkSection as LevelChunkSection",
     "net.minecraft.world.level.chunk.DataLayer" to "net.minecraft.world.chunk.ChunkNibbleStorage as DataLayer",
     "net.minecraft.world.level.Level" to "net.minecraft.world.World as Level",
-    "net.minecraft.world.level.block.Blocks" to "org.polyfrost.polyplus.client.lobby.LobbyBlocks as Blocks",
-    "net.minecraft.tags.BlockTags" to "org.polyfrost.polyplus.client.lobby.LobbyBlockTags as BlockTags",
-    "net.minecraft.world.phys.HitResult" to "org.polyfrost.polyplus.client.lobby.LobbyHit as HitResult",
-    "net.minecraft.world.phys.BlockHitResult" to "org.polyfrost.polyplus.client.lobby.LobbyHit as BlockHitResult",
-    "net.minecraft.world.entity.Pose" to "org.polyfrost.polyplus.client.lobby.LobbyPose as Pose",
-    "net.minecraft.core.SectionPos" to "org.polyfrost.polyplus.client.lobby.LobbySectionPos as SectionPos",
-    "net.minecraft.world.level.levelgen.Heightmap" to "org.polyfrost.polyplus.client.lobby.LobbyHeightmap as Heightmap",
-    "net.minecraft.Util" to "org.polyfrost.polyplus.client.lobby.LobbyUtil as Util",
-    "net.minecraft.util.Util" to "org.polyfrost.polyplus.client.lobby.LobbyUtil as Util",
-    "net.minecraft.util.Mth" to "org.polyfrost.polyplus.client.lobby.LobbyMth as Mth",
+    "net.minecraft.world.level.block.Blocks" to "io.github.amardeeplakshkar.graveclient.client.lobby.LobbyBlocks as Blocks",
+    "net.minecraft.tags.BlockTags" to "io.github.amardeeplakshkar.graveclient.client.lobby.LobbyBlockTags as BlockTags",
+    "net.minecraft.world.phys.HitResult" to "io.github.amardeeplakshkar.graveclient.client.lobby.LobbyHit as HitResult",
+    "net.minecraft.world.phys.BlockHitResult" to "io.github.amardeeplakshkar.graveclient.client.lobby.LobbyHit as BlockHitResult",
+    "net.minecraft.world.entity.Pose" to "io.github.amardeeplakshkar.graveclient.client.lobby.LobbyPose as Pose",
+    "net.minecraft.core.SectionPos" to "io.github.amardeeplakshkar.graveclient.client.lobby.LobbySectionPos as SectionPos",
+    "net.minecraft.world.level.levelgen.Heightmap" to "io.github.amardeeplakshkar.graveclient.client.lobby.LobbyHeightmap as Heightmap",
+    "net.minecraft.Util" to "io.github.amardeeplakshkar.graveclient.client.lobby.LobbyUtil as Util",
+    "net.minecraft.util.Util" to "io.github.amardeeplakshkar.graveclient.client.lobby.LobbyUtil as Util",
+    "net.minecraft.util.Mth" to "io.github.amardeeplakshkar.graveclient.client.lobby.LobbyMth as Mth",
     "net.minecraft.core.BlockPos" to "net.minecraft.util.math.BlockPos",
     "net.minecraft.core.Direction" to "net.minecraft.util.math.Direction",
     "net.minecraft.world.level.ChunkPos" to "net.minecraft.util.math.ChunkPos",
@@ -68,7 +68,7 @@ stonecutter parameters {
     swaps["dynamic_texture"] = when {
         // 26.4 removed DynamicTexture, so a stand-in keeps the call sites as they were
         eval(current.version, ">= 26.4") ->
-            "import org.polyfrost.polyplus.client.utils.DynamicTexture; import org.polyfrost.polyplus.client.utils.register"
+            "import io.github.amardeeplakshkar.graveclient.client.utils.DynamicTexture; import io.github.amardeeplakshkar.graveclient.client.utils.register"
         eval(current.version, "> 1.8.9") -> "import net.minecraft.client.renderer.texture.DynamicTexture"
         else -> "import net.minecraft.client.render.texture.DynamicTexture"
     }

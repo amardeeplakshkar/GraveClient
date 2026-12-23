@@ -1,0 +1,203 @@
+package io.github.amardeeplakshkar.graveclient.mixin.compat.sodium;
+
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Pseudo;
+
+//? if >= 26.2 && < 26.4 {
+/*import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.mojang.blaze3d.systems.RenderSystem;
+//? if >= 26.3 {
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import net.minecraft.client.renderer.oit.OitPipelineSet;
+import net.minecraft.client.renderer.oit.OitStage;
+//?} else {
+/^import com.mojang.blaze3d.pipeline.RenderPipeline;
+^///?}
+import java.lang.invoke.MethodHandle;
+import java.lang.invoke.MethodHandles;
+import java.util.HashMap;
+import java.util.Map;
+import net.caffeinemc.mods.sodium.client.render.chunk.terrain.TerrainRenderPass;
+import net.minecraft.resources.Identifier;
+import io.github.amardeeplakshkar.graveclient.client.lobby.LobbySodiumUniforms;
+import io.github.amardeeplakshkar.graveclient.client.lobby.LobbySodiumWave;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+*///?}
+
+@Pseudo
+@Mixin(targets = "net.caffeinemc.mods.sodium.client.render.chunk.ShaderChunkRenderer", remap = false)
+public abstract class MixinShaderChunkRendererPipelineLobby {
+    //? if >= 26.2 && < 26.4 {
+    /*//? if >= 26.3 {
+    @Unique
+    private static final String graveclient$BUILDER = "Lcom/mojang/renderpearl/api/pipeline/RenderPipeline$Builder;";
+    @Unique
+    private static final String graveclient$PIPELINE = "Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;";
+    @Unique
+    private static final String graveclient$SNIPPETS = "[Lcom/mojang/renderpearl/api/pipeline/RenderPipeline$Snippet;";
+    //?} else {
+    /^@Unique
+    private static final String graveclient$BUILDER = "Lcom/mojang/blaze3d/pipeline/RenderPipeline$Builder;";
+    @Unique
+    private static final String graveclient$PIPELINE = "Lcom/mojang/blaze3d/pipeline/RenderPipeline;";
+    @Unique
+    private static final String graveclient$SNIPPETS = "[Lcom/mojang/blaze3d/pipeline/RenderPipeline$Snippet;";
+    ^///?}
+    @Unique
+    private static final String graveclient$IDENTIFIER = "Lnet/minecraft/resources/Identifier;";
+    @Unique
+    private static final String graveclient$SHADER = "blocks/block_layer_opaque";
+    @Unique
+    private static final String graveclient$PASS = "Lnet/caffeinemc/mods/sodium/client/render/chunk/terrain/TerrainRenderPass;";
+    @Unique
+    private static final String graveclient$OIT_STAGE = "Lnet/minecraft/client/renderer/oit/OitStage;";
+    @Unique
+    private static final String graveclient$CREATE = "createShader(Ljava/lang/String;" + graveclient$PASS + ")" + graveclient$PIPELINE;
+    @Unique
+    private static final String graveclient$CREATE_OIT = "createOITShader(Ljava/lang/String;" + graveclient$PASS + graveclient$OIT_STAGE + ")Lnet/minecraft/client/renderer/oit/OitPipelineSet;";
+
+    @Unique
+    private static final Map<TerrainRenderPass, RenderPipeline> graveclient$programs = new HashMap<>();
+    //? if >= 26.3
+    @Unique private static final Map<TerrainRenderPass, OitPipelineSet> graveclient$oitPrograms = new HashMap<>();
+    @Unique
+    private static boolean graveclient$building;
+
+    //? if >= 26.3 {
+    @Inject(method = "compileProgram(" + graveclient$PASS + graveclient$OIT_STAGE + ")" + graveclient$PIPELINE, at = @At("HEAD"), cancellable = true, remap = false, require = 0)
+    private void graveclient$lobbyProgram(TerrainRenderPass pass, OitStage stage, CallbackInfoReturnable<RenderPipeline> cir) {
+        if (!LobbySodiumWave.active()) return;
+        RenderPipeline program = LobbySodiumUniforms.ready() ? this.graveclient$program(pass, stage) : null;
+        LobbySodiumUniforms.bound = program != null;
+        if (program != null) cir.setReturnValue(program);
+    }
+    //?} else {
+    /^@Inject(method = "compileProgram(" + graveclient$PASS + ")" + graveclient$PIPELINE, at = @At("HEAD"), cancellable = true, remap = false, require = 0)
+    private void graveclient$lobbyProgram(TerrainRenderPass pass, CallbackInfoReturnable<RenderPipeline> cir) {
+        if (!LobbySodiumWave.active()) return;
+        RenderPipeline program = LobbySodiumUniforms.ready() ? this.graveclient$program(pass) : null;
+        LobbySodiumUniforms.bound = program != null;
+        if (program != null) cir.setReturnValue(program);
+    }
+    ^///?}
+
+    //? if >= 26.3 {
+    @Unique
+    private RenderPipeline graveclient$program(TerrainRenderPass pass, OitStage stage) {
+        try {
+            RenderPipeline program;
+            if (stage == null) {
+                program = graveclient$programs.get(pass);
+                if (program == null) {
+                    program = (RenderPipeline) this.graveclient$build("createShader", new Class<?>[]{String.class, TerrainRenderPass.class}, graveclient$SHADER, pass);
+                    graveclient$programs.put(pass, program);
+                    LobbySodiumUniforms.built(program.getLocation());
+                }
+            } else {
+                OitPipelineSet set = graveclient$oitPrograms.get(pass);
+                if (set == null) {
+                    set = (OitPipelineSet) this.graveclient$build("createOITShader", new Class<?>[]{String.class, TerrainRenderPass.class, OitStage.class}, graveclient$SHADER, pass, stage);
+                    graveclient$oitPrograms.put(pass, set);
+                    LobbySodiumUniforms.built(set.accumulatePipeline().getLocation());
+                }
+                program = set.getPipeline(stage);
+            }
+            if (RenderSystem.getCompiledPipelineNullable(program) != null) return program;
+            LobbySodiumWave.fail("Sodium lobby pipeline " + program.getLocation() + " did not compile", null);
+        } catch (Throwable error) {
+            LobbySodiumWave.fail("Sodium lobby pipeline", error);
+        }
+        return null;
+    }
+    //?} else {
+    /^@Unique
+    private RenderPipeline graveclient$program(TerrainRenderPass pass) {
+        try {
+            RenderPipeline program = graveclient$programs.get(pass);
+            if (program == null) {
+                program = (RenderPipeline) this.graveclient$build("createShader", new Class<?>[]{String.class, TerrainRenderPass.class}, graveclient$SHADER, pass);
+                graveclient$programs.put(pass, program);
+                LobbySodiumUniforms.built(program.getLocation());
+            }
+            if (RenderSystem.getDevice().precompilePipeline(program).isValid()) return program;
+            LobbySodiumWave.fail("Sodium lobby pipeline " + program.getLocation() + " did not compile", null);
+        } catch (Throwable error) {
+            LobbySodiumWave.fail("Sodium lobby pipeline", error);
+        }
+        return null;
+    }
+    ^///?}
+
+    @Unique
+    private Object graveclient$build(String name, Class<?>[] types, Object... args) throws Throwable {
+        MethodHandles.Lookup lookup = MethodHandles.lookup();
+        MethodHandle handle = lookup.unreflect(lookup.lookupClass().getDeclaredMethod(name, types)).bindTo(this);
+        graveclient$building = true;
+        try {
+            return handle.invokeWithArguments(args);
+        } finally {
+            graveclient$building = false;
+        }
+    }
+
+    @ModifyExpressionValue(
+            method = {graveclient$CREATE, graveclient$CREATE_OIT},
+            at = @At(value = "INVOKE", target = graveclient$PIPELINE + "builder(" + graveclient$SNIPPETS + ")" + graveclient$BUILDER),
+            remap = false,
+            require = 0
+    )
+    private RenderPipeline.Builder graveclient$waveGroup(RenderPipeline.Builder builder) {
+        return graveclient$building ? builder.withBindGroupLayout(LobbySodiumUniforms.LAYOUT) : builder;
+    }
+
+    @ModifyArg(
+            method = {graveclient$CREATE, graveclient$CREATE_OIT},
+            at = @At(value = "INVOKE", target = graveclient$BUILDER + "withLocation(" + graveclient$IDENTIFIER + ")" + graveclient$BUILDER),
+            remap = false,
+            require = 0
+    )
+    private Identifier graveclient$location(Identifier id) {
+        return graveclient$building ? LobbySodiumUniforms.lobbyPipelineId(id) : id;
+    }
+
+    @ModifyArg(
+            method = {graveclient$CREATE, graveclient$CREATE_OIT},
+            at = @At(value = "INVOKE", target = graveclient$BUILDER + "withVertexShader(" + graveclient$IDENTIFIER + ")" + graveclient$BUILDER),
+            remap = false,
+            require = 0
+    )
+    private Identifier graveclient$vertex(Identifier id) {
+        return graveclient$building ? LobbySodiumUniforms.lobbyId(id) : id;
+    }
+
+    @ModifyArg(
+            method = {graveclient$CREATE, graveclient$CREATE_OIT},
+            at = @At(value = "INVOKE", target = graveclient$BUILDER + "withFragmentShader(" + graveclient$IDENTIFIER + ")" + graveclient$BUILDER),
+            remap = false,
+            require = 0
+    )
+    private Identifier graveclient$fragment(Identifier id) {
+        return graveclient$building ? LobbySodiumUniforms.lobbyId(id) : id;
+    }
+
+    //? if >= 26.3 {
+    @ModifyArg(
+            method = graveclient$CREATE_OIT,
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/client/renderer/oit/OitPipelineSet;builder(Ljava/lang/String;" + graveclient$BUILDER + ")Lnet/minecraft/client/renderer/oit/OitPipelineSet$Builder;"
+            ),
+            index = 0,
+            remap = false,
+            require = 0
+    )
+    private String graveclient$oitSuffix(String suffix) {
+        return graveclient$building ? LobbySodiumUniforms.lobbySuffix(suffix) : suffix;
+    }
+    //?}
+    *///?}
+}

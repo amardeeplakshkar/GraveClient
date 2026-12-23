@@ -102,7 +102,7 @@ val flkProvidedModules = setOf(
 )
 
 group = property("mod.group") as String
-val testerBuild = (optionalProperty("polyplus.tester") ?: System.getenv("POLYPLUS_TESTER"))?.trim().equals("true", ignoreCase = true)
+val testerBuild = (optionalProperty("graveclient.tester") ?: System.getenv("GRAVECLIENT_TESTER"))?.trim().equals("true", ignoreCase = true)
 version = "${property("mod.version")}+${stonecutter.current.version}${if (testerBuild) "-tester" else ""}"
 base.archivesName = property("mod.id") as String
 val oneconfigVersion = property("deps.oneconfig") as String
@@ -141,7 +141,6 @@ repositories {
     strictMaven("https://api.modrinth.com/maven", "Modrinth", "maven.modrinth")
     strictMaven("https://www.cursemaven.com", "CurseForge", "curse.maven")
     strictMaven("https://maven.bawnorton.com/releases", "Bawnorton", "com.github.bawnorton.mixinsquared")
-    strictMaven("https://maven.maxhenkel.de/repository/public", "MaxHenkel", "de.maxhenkel.voicechat", "de.maxhenkel.rnnoise4j")
     strictMaven("https://maven.taumc.org/releases", "TauMC", "org.embeddedt.celeritas")
     strictMaven("https://us-central1-maven.pkg.dev/mw-lunarclient-maven-repo/public", "LunarClient", "com.lunarclient")
     mavenLocal()
@@ -243,7 +242,7 @@ java {
 
 val loomExt = extensions.getByName<LoomGradleExtensionAPI>("loom")
 
-val sentryRelocatedPackage = "org.polyfrost.polyplus.libs.sentry"
+val sentryRelocatedPackage = "io.github.amardeeplakshkar.graveclient.libs.sentry"
 
 val sentryShade: Configuration by configurations.creating {
     isCanBeConsumed = false
@@ -276,8 +275,8 @@ val relocateSentry = tasks.register<ShadowJar>("relocateSentry") {
     isReproducibleFileOrder = true
 }
 
-val ktorRelocatedPackage = "org.polyfrost.polyplus.libs.ktor"
-val coroutinesRelocatedPackage = "org.polyfrost.polyplus.libs.coroutines"
+val ktorRelocatedPackage = "io.github.amardeeplakshkar.graveclient.libs.ktor"
+val coroutinesRelocatedPackage = "io.github.amardeeplakshkar.graveclient.libs.coroutines"
 
 val ktorShade: Configuration by configurations.creating {
     isCanBeConsumed = false
@@ -326,7 +325,7 @@ val relocateKtor = tasks.register<ShadowJar>("relocateKtor") {
     isReproducibleFileOrder = true
 }
 
-val serializationRelocatedPackage = "org.polyfrost.polyplus.libs.serialization"
+val serializationRelocatedPackage = "io.github.amardeeplakshkar.graveclient.libs.serialization"
 
 val serializationShade: Configuration by configurations.creating {
     isCanBeConsumed = false
@@ -338,7 +337,7 @@ val mainClassesDirs = sourceSets.main.get().output.classesDirs
 
 val relocateSerialization = tasks.register<ShadowJar>("relocateSerialization") {
     group = "build"
-    description = "Relocates kotlinx.serialization in PolyPlus and its Ktor into $serializationRelocatedPackage"
+    description = "Relocates kotlinx.serialization in GraveClient and its Ktor into $serializationRelocatedPackage"
 
     configurations = listOf(serializationShade)
     from(mainClassesDirs) { include("**/*.class") }
@@ -395,7 +394,6 @@ dependencies {
 
     if (!isOrnithe) {
         modImplementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric_api")}")
-        modCompileOnly("de.maxhenkel.voicechat:voicechat-api:2.6.20") { isTransitive = false }
     }
     modImplementation("net.fabricmc:fabric-loader:$fabricLoaderVersion")
     // This is a library, not a traditional mod. It must not use modRuntimeOnly,
@@ -477,9 +475,6 @@ dependencies {
 
     implementation(include("org.polyfrost:plusrenderer:${property("deps.plusrenderer")}")!!)
     implementation(include("org.polyfrost:MediaSession:${property("deps.mediasession")}") { isTransitive = false })
-    implementation(include("gg.sona:eos:2.2.0")!!)
-    implementation(include("io.github.jaredmdobson:concentus:1.0.2")!!)
-    implementation(include("de.maxhenkel.rnnoise4j:rnnoise4j:2.1.3") { isTransitive = false })
     implementation(include("fr.delthas:javamp3:1.0.1") { isTransitive = false })
 
     implementation(include("com.moulberry:mixinconstraints:1.1.0")!!)
@@ -536,7 +531,7 @@ loomExt.runs.configureEach {
     ideConfigGenerated(true)
     // Shares the run directory between modern versions; 1.8.9 rewrites options.txt in a format they can't read
     runDir(if (isOrnithe) "../../run/ornithe" else "../../run")
-    vmArg("-Dpolyplus.badge.debug=true")
+    vmArg("-Dgraveclient.badge.debug=true")
     vmArg("-Dfabric.classPathGroups=$modOutputGroup")
 }
 loomExt.runs.named("client") {
@@ -555,7 +550,7 @@ tasks.test {
 
 val generateTesterFlag = tasks.register("generateTesterFlag") {
     val testerBuild = testerBuild // required for configuration cache
-    val output = layout.buildDirectory.file("generated/tester/polyplus-tester.properties")
+    val output = layout.buildDirectory.file("generated/tester/graveclient-tester.properties")
     inputs.property("tester", testerBuild)
     outputs.file(output)
     doLast {
@@ -566,29 +561,12 @@ val generateTesterFlag = tasks.register("generateTesterFlag") {
     }
 }
 
-// The mod order lives in DataStorageV2 so new pack mods need no PolyPlus release; this copy is the offline fallback
+// Bundled locally in src/main/resources/assets/graveclient/mod-order (zero Polyfrost fetch at build time)
 val downloadModOrder = tasks.register("downloadModOrder") {
     val output = layout.buildDirectory.dir("generated/modOrder")
     outputs.dir(output)
-    outputs.upToDateWhen { false }
     doLast {
-        val file = output.get().file("assets/polyplus/mod-order").asFile
-        runCatching {
-            val connection = URI("https://data-v2.polyfrost.org/oneclient/mod-order.txt").toURL().openConnection()
-            connection.connectTimeout = 10_000
-            connection.readTimeout = 10_000
-            connection.getInputStream().use { it.readBytes().decodeToString() }
-                .also { text ->
-                    val ids = text.lines().map(String::trim).filter(String::isNotEmpty)
-                    check(ids.isNotEmpty() && ids.all(Regex("[A-Za-z0-9_.:/-]+")::matches)) { "DataStorageV2 returned a bad mod order" }
-                }
-        }.onSuccess {
-            file.parentFile.mkdirs()
-            file.writeText(it)
-        }.onFailure {
-            if (!file.isFile) throw GradleException("Could not download the mod order", it)
-            logger.warn("Could not download the mod order, reusing the last one: {}", it.message)
-        }
+        output.get().asFile.mkdirs()
     }
 }
 
@@ -600,18 +578,18 @@ tasks.withType<ProcessResources>().configureEach {
     from(generateTesterFlag)
     from(downloadModOrder)
     val oldEffects = stonecutter.eval(mcVersion, "< 1.21.4")
-    val shaders = "assets/polyplus/shaders"
+    val shaders = "assets/graveclient/shaders"
     includeEmptyDirs = false
     if (oldEffects) {
-        exclude("assets/polyplus/post_effect/**")
+        exclude("assets/graveclient/post_effect/**")
     } else {
         exclude("$shaders/effect/**")
     }
     if (stonecutter.eval(mcVersion, ">= 1.21.10")) exclude("$shaders/core/lobby_entity.*")
     if (isOrnithe) {
-        exclude("$shaders/core/**", "$shaders/effect/core/**", "$shaders/effect/lobby_chain*.json", "assets/polyplus/lobby/scenes/**")
+        exclude("$shaders/core/**", "$shaders/effect/core/**", "$shaders/effect/lobby_chain*.json", "assets/graveclient/lobby/scenes/**")
     } else {
-        exclude("$shaders/legacy/**", "assets/polyplus/lobby/scenes_legacy/**", "assets/minecraft/font/default.json")
+        exclude("$shaders/legacy/**", "assets/graveclient/lobby/scenes_legacy/**", "assets/minecraft/font/default.json")
     }
     filesMatching(listOf("$shaders/**/*.fsh", "$shaders/**/*.vsh")) {
         var inactive = false
@@ -625,7 +603,7 @@ tasks.withType<ProcessResources>().configureEach {
     if (oldEffects) {
         filesMatching(listOf("$shaders/effect/lobby_chain*.json", "$shaders/legacy/lobby_chain*.json")) { path = "$shaders/post/$name" }
         filesMatching("$shaders/effect/core/*") { path = "$shaders/core/$name" }
-        filesMatching(listOf("$shaders/effect/program/*", "$shaders/post/*")) { path = "assets/minecraft/shaders/program/polyplus_$name" }
+        filesMatching(listOf("$shaders/effect/program/*", "$shaders/post/*")) { path = "assets/minecraft/shaders/program/graveclient_$name" }
     }
     val modId = modId // required for configuration cache
     val modName = project.property("mod.name") as String
@@ -644,14 +622,14 @@ tasks.withType<ProcessResources>().configureEach {
             line.replace("\"fabric-api\": \"*\"", "\"osl-keybinds\": \"*\"")
                 .replace("\"java\": \">=21\"", "\"java\": \">=25\"")
                 .replace("\"controlify\": \"*\"", "")
-                .replace("\"polyplus:menu_api\": 1", "")
+                .replace("\"graveclient:menu_api\": 1", "")
         }
         expand(
             mapOf(
                 "mod_id" to modId,
                 "mod_name" to modName,
                 "mod_version" to modVersion,
-                "mod_description" to "Various expansions for the OneClient 'modpack'",
+                "mod_description" to "Various expansions for GraveClient",
                 "minor_mc_version" to minecraftPredicate,
                 "oneconfig_version" to oneconfigVersion,
                 "polycompose_version" to polycomposeVersion,
@@ -767,19 +745,6 @@ publishMods {
 val snapshotRelease = modVersion.endsWith("-SNAPSHOT")
 
 publishing {
-    repositories {
-        val repoName = if (snapshotRelease) "snapshots" else "releases"
-        maven("https://repo.polyfrost.org/$repoName") {
-            name = repoName
-            credentials {
-                username = providers.gradleProperty("polyfrostRepoUsername")
-                    .orElse(providers.environmentVariable("POLYFROST_REPO_USERNAME")).orNull
-                password = providers.gradleProperty("polyfrostRepoToken")
-                    .orElse(providers.environmentVariable("POLYFROST_REPO_TOKEN")).orNull
-            }
-            authentication { create<BasicAuthentication>("basic") }
-        }
-    }
     publications {
         create<MavenPublication>("mavenJava") {
             artifactId = modId

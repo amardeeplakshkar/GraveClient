@@ -1,7 +1,7 @@
-mod.name = "PolyPlus"
-mod.id = "polyplus"
+mod.name = "GraveClient"
+mod.id = "graveclient"
 mod.version = "2.7.12"
-mod.group = "org.polyfrost"
+mod.group = "io.github.amardeeplakshkar"
 
 deps.fabric_loader = "0.19.5"
 deps.fabric_language_kotlin = "1.14.4+kotlin.2.5.0"
@@ -20,8 +20,8 @@ deps.errorprone = "2.51.0"
 
 loomx.loom_version = "1.19-SNAPSHOT"
 
-publish.modrinth = "Iw9mZi4a"
-publish.curseforge = "1740831"
+publish.modrinth = ""
+publish.curseforge = ""
 
 ["1.8.9"]
 mod.mc_compat = "1.8.9"

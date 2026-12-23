@@ -1,0 +1,8 @@
+package io.github.amardeeplakshkar.graveclient.client.network.http.responses
+
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class SetEquippedCosmeticsRequest(
+    val equipped: Map<BodySlot, Int?>,
+)
