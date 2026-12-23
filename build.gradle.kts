@@ -195,7 +195,6 @@ if (isOrnithe) {
             "**/mixin/compat/mountopacity/**",
             "**/mixin/compat/polytone/**",
             "**/mixin/compat/sodium/**",
-            "**/mixin/compat/voicechat/**",
             "**/mixin/compat/waveycapes/**",
         )
         java.exclude(excluded)
