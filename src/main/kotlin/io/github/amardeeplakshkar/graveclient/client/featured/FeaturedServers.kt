@@ -4,6 +4,7 @@ import io.github.amardeeplakshkar.graveclient.libs.ktor.client.request.get
 import io.github.amardeeplakshkar.graveclient.libs.ktor.client.statement.bodyAsText
 import net.fabricmc.loader.api.FabricLoader
 import org.apache.logging.log4j.LogManager
+import io.github.amardeeplakshkar.graveclient.GraveClientEndpoints
 import io.github.amardeeplakshkar.graveclient.PolyPlusConstants
 import io.github.amardeeplakshkar.graveclient.client.PolyPlusClient
 import io.github.amardeeplakshkar.graveclient.client.PolyPlusConfig
@@ -26,7 +27,7 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 object FeaturedServers {
-    private val PRODUCTION_URL: String get() = io.github.amardeeplakshkar.graveclient.GraveClientEndpoints.featuredServersUrl
+    private val PRODUCTION_URL: String get() = GraveClientEndpoints.featuredServersUrl
     private const val DEVELOPMENT_FILE_PROPERTY = "graveclient.featuredServers.file"
     private const val MAX_CATALOG_BYTES = 1_048_576
     private const val SPONSORED_ORDER_REVISION = 2

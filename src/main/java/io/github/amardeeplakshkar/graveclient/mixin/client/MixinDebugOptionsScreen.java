@@ -20,7 +20,7 @@ public abstract class MixinDebugOptionsScreen extends Screen {
 
     @Inject(method = "<init>", at = @At("TAIL"))
     private void graveclient$rememberLobby(CallbackInfo ci) {
-        if (ClientPlatform.INSTANCE.currentScreen() instanceof GraveClientLobbyScreen lobby) graveclient$lobby = lobby;
+        if (ClientPlatform.INSTANCE.currentScreen() instanceof PolyPlusLobbyScreen lobby) graveclient$lobby = lobby;
     }
 
     protected MixinDebugOptionsScreen(Component title) {

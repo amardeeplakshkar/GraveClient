@@ -5,6 +5,7 @@ import io.github.amardeeplakshkar.graveclient.libs.ktor.client.statement.bodyAsT
 import io.github.amardeeplakshkar.graveclient.libs.ktor.http.isSuccess
 import org.apache.logging.log4j.LogManager
 import org.polyfrost.oneconfig.api.notifications.v1.Notifications
+import io.github.amardeeplakshkar.graveclient.GraveClientEndpoints
 import io.github.amardeeplakshkar.graveclient.client.PolyPlusClient
 import io.github.amardeeplakshkar.graveclient.client.utils.runSuspendCatching
 import io.github.amardeeplakshkar.graveclient.privacy.PrivacyConsent
@@ -70,7 +71,7 @@ data class ServiceStatus(
 }
 
 object StatusPage {
-    const val PAGE_URL = io.github.amardeeplakshkar.graveclient.GraveClientEndpoints.WEBSITE_URL
+    const val PAGE_URL = GraveClientEndpoints.WEBSITE_URL
     const val OPERATIONAL = "operational"
     const val MAINTENANCE = "maintenance"
 

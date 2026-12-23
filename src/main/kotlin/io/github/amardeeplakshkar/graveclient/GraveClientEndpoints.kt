@@ -1,5 +1,7 @@
 package io.github.amardeeplakshkar.graveclient
 
+import java.net.URI
+
 /**
  * Central endpoint registry for GraveClient (zero-cost hosting only).
  * Every host can be overridden via JVM system properties for local dev/testing.
@@ -61,9 +63,9 @@ object GraveClientEndpoints {
 
     fun isGraveClientHost(host: String): Boolean {
         val h = host.lowercase().trimEnd('.')
-        val apiHost = runCatching { java.net.URI(apiBaseUrl).host }.getOrNull()?.lowercase()?.trimEnd('.')
-        val dataHost = runCatching { java.net.URI(dataBaseUrl).host }.getOrNull()?.lowercase()?.trimEnd('.')
-        val assetsHost = runCatching { java.net.URI(assetsBaseUrl).host }.getOrNull()?.lowercase()?.trimEnd('.')
+        val apiHost = runCatching { URI(apiBaseUrl).host }.getOrNull()?.lowercase()?.trimEnd('.')
+        val dataHost = runCatching { URI(dataBaseUrl).host }.getOrNull()?.lowercase()?.trimEnd('.')
+        val assetsHost = runCatching { URI(assetsBaseUrl).host }.getOrNull()?.lowercase()?.trimEnd('.')
         return h == apiHost || h == dataHost || h == assetsHost || h == "api.github.com"
     }
 }

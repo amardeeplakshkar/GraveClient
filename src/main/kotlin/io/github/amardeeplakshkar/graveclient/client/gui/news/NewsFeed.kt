@@ -7,6 +7,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import org.apache.logging.log4j.LogManager
+import io.github.amardeeplakshkar.graveclient.GraveClientEndpoints
 import io.github.amardeeplakshkar.graveclient.client.PolyPlusClient
 import io.github.amardeeplakshkar.graveclient.client.PolyPlusMainMenuConfig
 import io.github.amardeeplakshkar.graveclient.client.utils.ClientPlatform
@@ -32,8 +33,8 @@ internal class NewsPost(
 )
 
 internal object NewsFeed {
-    const val BLOG_URL = io.github.amardeeplakshkar.graveclient.GraveClientEndpoints.WEBSITE_URL
-    private val FEED_URL: String get() = io.github.amardeeplakshkar.graveclient.GraveClientEndpoints.newsUrl
+    const val BLOG_URL = GraveClientEndpoints.WEBSITE_URL
+    private val FEED_URL: String get() = GraveClientEndpoints.newsUrl
     private const val REFRESH_MS = 30 * 60 * 1000L
     private const val MAX_POSTS = 30
 

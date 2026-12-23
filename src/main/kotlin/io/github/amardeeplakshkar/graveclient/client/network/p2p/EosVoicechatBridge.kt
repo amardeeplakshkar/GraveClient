@@ -14,6 +14,9 @@ object EosVoicechatBridge {
     const val READ_POLL_TIMEOUT_MS: Long = 100L
 
     fun currentBridge(): EosSdkBridge? = null
+    fun install(bridge: EosSdkBridge) = Unit
+    fun uninstall() = Unit
+    fun handlePacket(received: EosSdkBridge.Received): Boolean = false
     fun onHostPacket(remote: EosProductUserId, data: ByteBuffer) = Unit
     fun onClientPacket(data: ByteBuffer) = Unit
 }

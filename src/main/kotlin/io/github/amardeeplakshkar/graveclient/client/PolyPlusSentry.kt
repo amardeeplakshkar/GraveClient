@@ -285,7 +285,7 @@ object PolyPlusSentry {
                     "graveclient_runtime",
                     mapOf(
                         "minecraft" to minecraftVersion,
-                        "polyplus" to GraveClientConstants.VERSION,
+                        "graveclient" to PolyPlusConstants.VERSION,
                         "fabric_loader" to loaderVersion,
                         "mod_count" to mods.size,
                         "java_version" to (System.getProperty("java.version") ?: "unknown"),

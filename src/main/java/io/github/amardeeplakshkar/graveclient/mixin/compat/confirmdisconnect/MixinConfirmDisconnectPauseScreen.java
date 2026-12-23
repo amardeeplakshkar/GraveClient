@@ -29,7 +29,7 @@ public class MixinConfirmDisconnectPauseScreen {
             expect = 0
     )
     private static Screen graveclient$vanillaPauseScreen(Screen shown) {
-        return shown instanceof GraveClientPauseScreen pause ? pause.getVanilla() : shown;
+        return shown instanceof OneClientPauseScreen pause ? pause.getVanilla() : shown;
     }
 
     @TargetHandler(mixin = "dev.microcontrollers.confirmdisconnect.mixin.PauseScreenMixin", name = "onDisconnect")
@@ -41,7 +41,7 @@ public class MixinConfirmDisconnectPauseScreen {
             expect = 0
     )
     private static Screen graveclient$shownParent(Screen parent) {
-        return ClientPlatform.INSTANCE.currentScreen() instanceof GraveClientPauseScreen shown ? shown : parent;
+        return ClientPlatform.INSTANCE.currentScreen() instanceof OneClientPauseScreen shown ? shown : parent;
     }
 
     @TargetHandler(mixin = "dev.microcontrollers.confirmdisconnect.mixin.PauseScreenMixin", name = "tickDelay")
@@ -60,7 +60,7 @@ public class MixinConfirmDisconnectPauseScreen {
             expect = 0
     )
     private static Screen graveclient$vanillaPauseScreenForTick(Screen shown) {
-        return shown instanceof GraveClientPauseScreen pause ? pause.getVanilla() : shown;
+        return shown instanceof OneClientPauseScreen pause ? pause.getVanilla() : shown;
     }
 }
 //?}

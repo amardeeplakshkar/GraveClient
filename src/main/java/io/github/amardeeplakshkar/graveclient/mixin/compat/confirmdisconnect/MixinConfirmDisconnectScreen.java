@@ -24,7 +24,7 @@ public class MixinConfirmDisconnectScreen {
             expect = 0
     )
     private Screen graveclient$vanillaParent(Screen parent) {
-        return parent instanceof GraveClientPauseScreen pause ? pause.getVanilla() : parent;
+        return parent instanceof OneClientPauseScreen pause ? pause.getVanilla() : parent;
     }
 }
 *///?}

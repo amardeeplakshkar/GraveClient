@@ -118,16 +118,10 @@ private fun TransactionRow(tx: TransactionInfo) {
 @Composable
 private fun statusInk(status: TransactionStatus): Color = when (status) {
     TransactionStatus.Completed -> SocialSuccessText
-    TransactionStatus.Pending -> SocialWarnText
-    TransactionStatus.Failed -> SocialDangerText
-    TransactionStatus.Refunded, TransactionStatus.PartiallyRefunded, TransactionStatus.Chargeback -> PolyTheme.current.mutedText
     TransactionStatus.Unknown -> PolyTheme.current.mutedText
 }
 
 private fun statusTone(status: TransactionStatus): BadgeTone = when (status) {
     TransactionStatus.Completed -> BadgeTone.Success
-    TransactionStatus.Pending -> BadgeTone.Warning
-    TransactionStatus.Failed -> BadgeTone.Danger
-    TransactionStatus.Refunded, TransactionStatus.PartiallyRefunded, TransactionStatus.Chargeback -> BadgeTone.Neutral
     TransactionStatus.Unknown -> BadgeTone.Neutral
 }

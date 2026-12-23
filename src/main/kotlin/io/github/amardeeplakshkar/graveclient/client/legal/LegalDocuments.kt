@@ -9,6 +9,7 @@ import io.github.amardeeplakshkar.graveclient.libs.ktor.client.statement.bodyAsT
 import io.github.amardeeplakshkar.graveclient.libs.ktor.http.userAgent
 import net.fabricmc.loader.api.FabricLoader
 import org.apache.logging.log4j.LogManager
+import io.github.amardeeplakshkar.graveclient.GraveClientEndpoints
 import io.github.amardeeplakshkar.graveclient.PolyPlusConstants
 import io.github.amardeeplakshkar.graveclient.client.PolyPlusClient
 import java.io.File
@@ -37,7 +38,7 @@ object LegalDocuments {
     const val TERMS_URL = "https://amardeeplakshkar.github.io/GraveClient/legal/terms"
     const val PRIVACY_URL = "https://amardeeplakshkar.github.io/GraveClient/legal/privacy"
 
-    private val DOCUMENT_URL: String get() = io.github.amardeeplakshkar.graveclient.GraveClientEndpoints.tosUrl
+    private val DOCUMENT_URL: String get() = GraveClientEndpoints.tosUrl
 
     private val LOGGER = LogManager.getLogger("GraveClient/Legal")
 

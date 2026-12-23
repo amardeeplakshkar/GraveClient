@@ -21,6 +21,7 @@ import net.minecraft.client.gui.screens.TitleScreen
 import org.apache.logging.log4j.LogManager
 import org.polyfrost.oneconfig.api.event.v1.eventHandler
 import org.polyfrost.oneconfig.api.event.v1.events.FramebufferRenderEvent
+import io.github.amardeeplakshkar.graveclient.GraveClientEndpoints
 import io.github.amardeeplakshkar.graveclient.client.PolyPlusClient
 import io.github.amardeeplakshkar.graveclient.client.PolyPlusConfig
 import io.github.amardeeplakshkar.graveclient.client.gui.BadModsScreen
@@ -35,7 +36,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 object BadMods {
     private val logger = LogManager.getLogger("GraveClient/BadMods")
 
-    private val DATA_URL: String get() = io.github.amardeeplakshkar.graveclient.GraveClientEndpoints.dataBaseUrl
+    private val DATA_URL: String get() = GraveClientEndpoints.dataBaseUrl
     private val LIST_URL: String get() = "$DATA_URL/bad-mods.json"
     private const val MODRINTH_API = "https://api.modrinth.com/v2"
 

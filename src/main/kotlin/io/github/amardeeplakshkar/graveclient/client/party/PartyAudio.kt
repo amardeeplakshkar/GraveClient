@@ -13,10 +13,6 @@ internal class DisabledOpusEncoder {
     fun encode(pcm: ShortArray, pcmOffset: Int, frameSize: Int, data: ByteArray, dataOffset: Int, maxDataBytes: Int): Int = 0
 }
 
-internal interface VoiceStream {
-    fun close()
-}
-
 internal object PartyAudio {
     const val SAMPLE_RATE = 48_000
     const val FRAME_SAMPLES = 960

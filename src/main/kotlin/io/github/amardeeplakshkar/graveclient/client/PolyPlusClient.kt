@@ -27,6 +27,7 @@ import io.github.amardeeplakshkar.graveclient.client.cosmetics.CosmeticCatalog
 import io.github.amardeeplakshkar.graveclient.client.cosmetics.CosmeticLoadProgress
 import io.github.amardeeplakshkar.graveclient.client.cosmetics.CosmeticService
 import io.github.amardeeplakshkar.graveclient.client.cosmetics.CosmeticSync
+import io.github.amardeeplakshkar.graveclient.client.cosmetics.GraveClientCosmeticsApi
 import io.github.amardeeplakshkar.graveclient.client.cosmetics.moments.Moments
 import io.github.amardeeplakshkar.graveclient.client.cosmetics.sets.DiscoveredBonuses
 import io.github.amardeeplakshkar.graveclient.client.featured.FeaturedServers
@@ -229,7 +230,7 @@ object PolyPlusClient {
         step("login gate") { MinecraftLoginGate.register() }
         step("session refresh") { SessionRefresh.register() }
         step("featured servers") { FeaturedServers.warmUp() }
-        step("graveclient cosmetics api") { io.github.amardeeplakshkar.graveclient.client.cosmetics.GraveClientCosmeticsApi.initialize() }
+        step("graveclient cosmetics api") { GraveClientCosmeticsApi.initialize() }
         step("update check") { GraveClientUpdater.checkAsync() }
         // Disabled in GraveClient: removed status page / moments
         // step("status page") { StatusPage.start() }
@@ -289,7 +290,7 @@ object PolyPlusClient {
             runCatching { DiscoveredBonuses.syncAccount() }
 
             runCatching { FeaturedServers.refresh(force = true) }
-            runSuspendCatching { io.github.amardeeplakshkar.graveclient.client.cosmetics.GraveClientCosmeticsApi.refreshCatalog() }
+            runSuspendCatching { GraveClientCosmeticsApi.refreshCatalog() }
 
             refreshCosmeticsInternal()
         }

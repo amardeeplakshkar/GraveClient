@@ -107,7 +107,7 @@ internal fun registerPolyPlusPixelIcons() {
     val icons = LinkedHashMap<String, String>()
     for (directory in PixelIconDirectories) {
         for ((name, pixel) in MinecraftIcons) icons["$directory$name.svg"] = pixel
-        for ((name, pixel) in GraveClientPixelIcons) icons["$directory$name.svg"] = "assets/graveclient/mainmenu/minecraft/$pixel.svg"
+        for ((name, pixel) in PolyPlusPixelIcons) icons["$directory$name.svg"] = "assets/graveclient/mainmenu/minecraft/$pixel.svg"
     }
     PolyTheme.registerPixelIcons(icons)
 }

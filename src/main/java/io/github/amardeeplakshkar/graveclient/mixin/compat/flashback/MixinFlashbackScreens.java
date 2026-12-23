@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public class MixinFlashbackScreens {
     @ModifyReturnValue(method = "canReplaceScreen", at = @At("RETURN"), remap = false, require = 0, expect = 0)
     private static boolean graveclient$openOverMainMenu(boolean original, @Local(argsOnly = true) Screen screen) {
-        return original || MainMenuReplacement.isMenu(screen) || screen instanceof GraveClientPauseScreen;
+        return original || MainMenuReplacement.isMenu(screen) || screen instanceof OneClientPauseScreen;
     }
 }
 //?}

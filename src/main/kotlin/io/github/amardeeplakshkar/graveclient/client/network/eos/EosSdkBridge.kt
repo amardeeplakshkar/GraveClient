@@ -10,6 +10,7 @@ import java.util.concurrent.CompletableFuture
 class EosSdkBridge {
     @Volatile var localUser: EosProductUserId? = null
     @Volatile var rtcEnabled: Boolean = false
+    val mode: EosMode = EosMode.DISABLED
     val isLoggedIn: Boolean get() = false
 
     fun isStalled(): Boolean = false
@@ -34,7 +35,7 @@ class EosSdkBridge {
         socket: EosP2PSocketId,
         remote: EosProductUserId,
         data: ByteBuffer,
-        reliability: PacketReliability,
+        reliability: PacketReliability = PacketReliability.ReliableOrdered,
         onFailure: (String) -> Unit = {},
     ) {
         onFailure("EOS SDK is removed in GraveClient")

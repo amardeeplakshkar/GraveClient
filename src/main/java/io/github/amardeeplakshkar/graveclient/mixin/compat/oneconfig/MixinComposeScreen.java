@@ -22,7 +22,7 @@ public abstract class MixinComposeScreen {
     @Inject(method = "render", at = @At("HEAD"), remap = true)
     private void graveclient$drawBackdrop(int mouseX, int mouseY, float tickDelta, CallbackInfo ci) {
         Screen self = (Screen) (Object) this;
-        if (LobbyScene.showing() || self instanceof GraveClientLobbyScreen) {
+        if (LobbyScene.showing() || self instanceof PolyPlusLobbyScreen) {
             panorama = null;
             return;
         }
