@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "servers": [
+    {
+      "id": "jpxsmp",
+      "name": "JPXSMP",
+      "ip": "jpxsmp.net",
+      "address": "jpxsmp.net",
+      "label": "Partner",
+      "badge": "Partner",
+      "description": "Official GraveClient Partner Server",
+      "accent": "#FFD700",
+      "featured": true,
+      "partner": true
+    }
+  ]
+}

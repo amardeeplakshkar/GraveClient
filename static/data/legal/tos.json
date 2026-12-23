@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "privacy_version": 1,
+  "updated_at": "2026-12-23",
+  "terms": "GraveClient is free, open-source software licensed under GPL-3.0. All cosmetics are free. Online cosmetic sync uses standard Mojang session verification to store only your Minecraft UUID and equipped cosmetic IDs.",
+  "privacy": "GraveClient does not collect analytics or telemetry. We store only your Minecraft UUID and equipped cosmetic IDs when you save cosmetics in the wardrobe. Optional crash reporting via Sentry is disabled unless you configure your own DSN.",
+  "terms_url": "https://amardeeplakshkar.github.io/GraveClient/legal/terms",
+  "privacy_url": "https://amardeeplakshkar.github.io/GraveClient/legal/privacy"
+}

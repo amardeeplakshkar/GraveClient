@@ -1,0 +1,16 @@
+name = "graveclient-api"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+
+[vars]
+# Static cosmetics catalog JSON (hosted free via GitHub + jsDelivr or Cloudflare R2)
+CATALOG_URL = "https://cdn.jsdelivr.net/gh/amardeeplakshkar/GraveClient@main/static/cosmetics/catalog.json"
+# Per-UUID write rate limit (max PUT /v1/equipped calls per window)
+RATE_LIMIT_MAX_WRITES = "20"
+RATE_LIMIT_WINDOW_SECONDS = "60"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "graveclient"
+# TODO: Replace with the UUID printed by `npx wrangler d1 create graveclient`
+database_id = "REPLACE_WITH_D1_DATABASE_ID"

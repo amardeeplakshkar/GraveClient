@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "graveclient_cape_obsidian",
+      "name": "Grave Obsidian Cape",
+      "slot": "cape",
+      "texture_url": "https://cdn.jsdelivr.net/gh/amardeeplakshkar/GraveClient@main/static/cosmetics/textures/graveclient_cape_obsidian.png",
+      "animated": false
+    },
+    {
+      "id": "graveclient_cape_gold",
+      "name": "Grave Sovereign Cape",
+      "slot": "cape",
+      "texture_url": "https://cdn.jsdelivr.net/gh/amardeeplakshkar/GraveClient@main/static/cosmetics/textures/graveclient_cape_gold.png",
+      "animated": false
+    },
+    {
+      "id": "graveclient_hat_crown",
+      "name": "Gilded Coffin Crown",
+      "slot": "hat",
+      "texture_url": "https://cdn.jsdelivr.net/gh/amardeeplakshkar/GraveClient@main/static/cosmetics/textures/graveclient_hat_crown.png",
+      "animated": false
+    },
+    {
+      "id": "graveclient_wings_void",
+      "name": "Obsidian Wings",
+      "slot": "wings",
+      "texture_url": "https://cdn.jsdelivr.net/gh/amardeeplakshkar/GraveClient@main/static/cosmetics/textures/graveclient_wings_void.png",
+      "animated": false
+    }
+  ]
+}

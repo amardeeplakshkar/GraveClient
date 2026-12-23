@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "posts": [
+    {
+      "title": "Welcome to GraveClient",
+      "summary": "All cosmetics are free for everyone. Powered by GraveLauncher with zero-cost open infrastructure.",
+      "link": "https://github.com/amardeeplakshkar/GraveLauncher",
+      "published": "2026-12-23T00:00:00Z",
+      "image": null
+    }
+  ]
+}
