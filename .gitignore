@@ -408,3 +408,8 @@ gradle-app.setting
 .classpath
 
 # End of https://www.toptal.com/developers/gitignore/api/java,gradle,forgegradle,kotlin,macos,intellij,intellij+all,eclipse,visualstudiocode
+
+# GraveClient local backend & test artifacts
+backend/node_modules/
+backend/.wrangler/
+versions/*/GraveClient/
