@@ -1,123 +1,164 @@
 # GraveClient — Progress & Handoff
 
 Date: 2026-12-23
-Repositories:
-- **GraveClient** (`/home/amardeep/Applications/GraveClient`, forked from `Polyfrost/PolyPlus` to `amardeeplakshkar/GraveClient`)
-- **GraveLauncher** (`/home/amardeep/Applications/GraveLauncher`, branch `graveclient` off `master`)
+Repositories (local commits only — **nothing pushed to any remote**):
+- **GraveClient**: `/home/amardeep/Applications/GraveClient` (`main`, forked from `Polyfrost/PolyPlus`)
+- **GraveLauncher**: `/home/amardeep/Applications/GraveLauncher` (`graveclient` branch off `master`, commit `aafa91f55`)
 
 ---
 
-## Summary by Phase
+## Build Status
 
-### Phase 1 — Fork, Rebrand & Strip Client
+| Target | Result | Notes |
+|---|---|---|
+| `GraveClient :26.4-fabric:build` | **PASS (`BUILD SUCCESSFUL`)** | `versions/26.4-fabric/build/libs/graveclient-2.7.12+26.4.jar` (51 MB, down from ~140+ MB with EOS natives) |
+| `GraveClient :26.4-fabric:test` | **PASS** | 143 test suites, **1,145 tests, 0 failures, 0 errors, 1 skipped** |
+| `GraveClient :26.4-fabric:checkstyleMain` | **PASS** | 0 violations |
+| `GraveClient :26.4-fabric:detektMain` | **PASS** | 0 findings across 182,187 LOC |
+| `GraveClient :26.4-fabric:detektTest` | **PASS** | 0 findings across 17,392 LOC |
+| `backend/` `npm run typecheck` (`tsc --noEmit`) | **PASS** | 0 errors |
+| `GraveLauncher` `cargo test -p backend` | **PASS** | **9/9 tests passed** (incl. 3 `graveclient` tests) |
+| `GraveLauncher` `cargo check -p frontend -p grave_launcher` | **PASS** | 0 errors (8.19s) |
+| `GraveLauncher` `discord_rpc.rs` vs `master` | **UNCHANGED** | 0 diff lines (`"In the launcher"`, `logo`, `Website` + `Discord Server`) |
 
-Done:
-- Forked `Polyfrost/PolyPlus` to `amardeeplakshkar/GraveClient` and cloned locally.
-- **Full rebrand**:
-  - Mod ID: `polyplus` → `graveclient`
-  - Mod Name: `PolyPlus` → `GraveClient`
-  - Group / Package root: `org.polyfrost.polyplus` → `io.github.amardeeplakshkar.graveclient`
-  - Relocated libraries: `io.github.amardeeplakshkar.graveclient.libs.*`
-  - Assets namespace & directory: `assets/polyplus` → `assets/graveclient`
-  - Mixins config: `mixins.polyplus.json` → `mixins.graveclient.json`
-  - Language file, config filenames, window title (`GraveClient`), client brand (`graveclient (<loader>)`), mod description, and UI strings updated.
-  - Kept `LICENSE.md` (GPL-3.0) and Polyfrost attribution in `fabric.mod.json` authors (`["amardeeplakshkar", "Polyfrost"]`).
-- **Branding assets replaced** (white line-art coffin on black + gold `#FFD700` accent):
-  - `src/main/resources/icon.png` (1024×1024 with `#FFD700` rounded border)
-  - `src/main/resources/assets/graveclient/brand/graveclient.svg` (white `GRAVE` + `#FFD700` `CLIENT`)
-  - `src/main/resources/assets/graveclient/mainmenu/logo.svg`, `footer-logo.svg`, `modicons/graveclient.svg` (extracted vector coffin emblem from `GraveLauncher/logo.svg`)
-  - `src/main/resources/assets/graveclient/startup/mark_{64,128,256}.png`, `word_{54,108,216}.png`
-  - `src/main/resources/assets/graveclient/textures/badge.png`, `badge_font.png`, `badge_head.png`, `nameplate/badge.png`, `nameplate/badge_outline.png`
-- **Removed Polyfrost runtime services & secrets**:
-  - Added centralized `GraveClientEndpoints.kt` (Cloudflare Worker API overridable via `-Dgraveclient.apiUrl`, static data overridable via `-Dgraveclient.dataUrl`, cosmetics assets overridable via `-Dgraveclient.assetsUrl`, GitHub Releases update check).
-  - Replaced Polyfrost Sentry DSN in `PolyPlusSentry.kt` with empty placeholder (`private const val DSN = ""`) and guarded `initialize()` so blank DSN skips Sentry cleanly.
-  - Stripped all EOS SDK native binaries (`src/main/resources/natives/`, ~92 MB).
-  - Stripped all EOS product/sandbox/deployment/client IDs and secrets from `EosConstants.kt`.
-  - Removed `gg.sona:eos`, `concentus`, `rnnoise4j`, `voicechat-api`, `MaxHenkel` Maven repo, `downloadModOrder` HTTP fetch (`data-v2.polyfrost.org`), and `publishing` Maven repo (`repo.polyfrost.org`) from `build.gradle.kts`.
-  - Removed `voicechat` entrypoint from `fabric.mod.json`.
-  - Added bundled local `src/main/resources/assets/graveclient/mod-order`.
-  - Replaced all `polyfrost.org`, `DataStorageV2`, `status.polyfrost.org`, `PayNow` references across `src/`.
-- **Disabled / stripped removed features**:
-  - `PolyConnection.kt`: WebSocket realtime disabled (`start()` is a no-op).
-  - `PolyPlusClient.kt`: disabled initialization of WebSocket, Friends, Groups, Sessions, P2P/EOS hosting, Parties, Voice, PerfTelemetry, AfkProfiler, StatusPage, CrashLogUploader, ModpackDiff, BadMods remote check; wired up `GraveClientCosmeticsApi.initialize()` and `GraveClientUpdater.checkAsync()`.
-  - `BillingService.kt` & `Transaction.kt`: stripped checkout/transactions/PayNow/Stripe/gift-code logic.
-  - `CosmeticCatalog.kt`: unlocked **all** cosmetics and emotes for everyone (no ownership/entitlement gates).
-  - `LobbyChrome.kt`: removed `Marketplace` and `Social` tabs; disabled social chat drawer; routed removed lobby pages cleanly back to `Wardrobe`/`Home`.
-  - `PolyPlusOneConfigIntegration.kt`: removed `Party` config sidebar page.
-  - `GraveClientUpdater.kt`: lightweight GitHub Releases update check (zero telemetry).
-  - `GraveClientCosmeticsApi.kt`: minimal client talking to `PUT /v1/equipped`, `GET /v1/equipped/:uuid`, `POST /v1/equipped/batch`, plus cached static `catalog.json`.
-
-### Phase 2 — Minimal Free Backend & Static Data
-
-Done (deploy-ready, nothing deployed):
-- `backend/wrangler.toml`: Cloudflare Workers free-tier config with D1 binding (`DB`).
-- `backend/schema.sql`: `equipped` and `rate_limits` tables (zero accounts, zero passwords, zero emails, zero analytics).
-- `backend/src/index.ts`:
-  - `GET /health`
-  - `GET /v1/equipped/:uuid` (public read)
-  - `POST /v1/equipped/batch` (public batch read, up to 128 UUIDs)
-  - `PUT /v1/equipped` (authenticated via Mojang session-server `hasJoined`, per-UUID D1 rate-limiting, validates cosmetic IDs & slots against cached static `catalog.json`)
-- `backend/package.json`, `backend/tsconfig.json`
-- `backend/README.md`: exact step-by-step deploy guide for a fresh free Cloudflare + GitHub account.
-- `static/data/servers.json`: data-driven featured servers list with **JPXSMP** (`jpxsmp.net`) first and labelled `"Partner"` (`#FFD700` accent).
-- `static/data/news.json`, `static/data/legal/tos.json`, `static/data/bad-mods.json`, `static/data/mod-order.txt`.
-- `static/cosmetics/catalog.json` (versioned, `"version": 1`) + 4 starter PNG textures (`graveclient_cape_obsidian.png`, `graveclient_cape_gold.png`, `graveclient_hat_crown.png`, `graveclient_wings_void.png`).
-
-### Phase 3 — GraveLauncher Integration (`graveclient` branch)
-
-Done & verified:
-- Created branch `graveclient` off `master` in `/home/amardeep/Applications/GraveLauncher`.
-- Removed `wrapper/grave-cosmetics-fabric.jar` and old `gravelauncher.cosmetics.*` injection.
-- Added `crates/backend/src/graveclient.rs`:
-  - Supports Fabric MC targets `1.21.1`, `1.21.11`, `26.1` (`26.1.1`/`26.1.2`), `26.2`, `26.3`, `26.4` (`26.4.1`).
-  - Auto-installs & version-pins required dependencies if missing from the instance: `Fabric API`, `Fabric Language Kotlin`, `OneConfig`, `PolyCompose`.
-  - Verifies Maven `.sha1` checksums when published.
-  - Resolves GraveClient jar from `<launcher>/graveclient/`, local `wrapper/`, or latest GitHub Release of `amardeeplakshkar/GraveClient`.
-- Passes `-Dminecraft.launcher.brand=GraveClient`, `-Dminecraft.launcher.version=<CARGO_PKG_VERSION>`, `-Dgraveclient.launcher=graveclient`, and optional `-Dgraveclient.apiUrl=<url>` at launch.
-- Verified `crates/backend/src/discord_rpc.rs` is **unchanged**: state `"In the launcher"`, large image key `"logo"`, `"Website"` + `"Discord Server"` buttons.
-- Updated `crates/t/locales.toml` settings labels/descriptions/placeholder (zero `polyfrost.org` refs).
-- Verified `cargo test -p backend` (9/9 tests passed) and `cargo check -p frontend -p grave_launcher` (0 errors) prior to the final SHA-1/locale polish.
-
-### Phase 4 — Verification Audit
-
-Grep audit of `GraveClient/src/`:
-- `polyfrost.org`: **0 matches**
-- Polyfrost Sentry DSN / `sentry.io`: **0 matches**
-- EOS product/sandbox/deployment/client IDs & secrets: **0 matches**
-- `paynow` / `PayNow`: **0 matches**
-- `DataStorageV2`: **0 matches**
-- `src/main/resources/natives/`: **removed**
+Jar inspection (`graveclient-2.7.12+26.4.jar`):
+- `fabric.mod.json`: `id: "graveclient"`, `name: "GraveClient"`, `version: "2.7.12"`, `icon: "icon.png"`, `authors: ["amardeeplakshkar", "Polyfrost"]`.
+- Dependencies: `minecraft ~26.4`, `fabric-api *`, `fabricloader >=0.16.0`, `java >=21`, `fabric-language-kotlin >=1.14.1`, `oneconfigv1 >=1.12.1`, `polycompose >=3.2.2`.
+- Nested jars: `MediaSession-2.0.0`, `javamp3-1.0.1`, `mixinconstraints-1.1.0`, `mixinsquared-fabric-0.3.7-beta.3`, `plusrenderer-1.3.3` (**no EOS, no concentus, no rnnoise, no voicechat**).
+- Forbidden entries (`EOSSDK`, `xaudio`, `assets/polyplus`, `oneclient.svg`): **0 matches**.
 
 ---
 
-## Autonomous Decisions & Notes
+## Step 1 — EOS / Voice Removal
 
-1. **Package name**: Used `io.github.amardeeplakshkar.graveclient` to match the existing `GraveLauncher` convention (`io.github.amardeeplakshkar.gravecosmetics` / `shortcut.rs`).
-2. **Build-time Maven dependencies**: `settings.gradle.kts` and `build.gradle.kts` still reference `https://repo.polyfrost.org/releases` and `/snapshots` at **build time only** to fetch unmodified released versions of `OneConfig`, `PolyCompose`, `plusrenderer`, and `MediaSession` (per Phase 1.1: do not fork them unless required). No Polyfrost runtime endpoint is contacted by the mod.
-3. **OneConfig ecosystem compatibility**: Renaming `mod.id` to `graveclient` and moving packages to `io.github.amardeeplakshkar.graveclient` will break any external mod targeting `polyplus` mod ID or `org.polyfrost.polyplus.*` classes directly, as expected.
-4. **Rate limiting**: Implemented in Cloudflare D1 (`rate_limits` table) to avoid requiring a separate KV namespace on the free tier.
-5. **Launcher dependency caching**: `GraveLauncher` caches downloaded Fabric deps in `<launcher>/graveclient/deps/<mc_target>/` and injects them into the immutable launch `mods/` dir, keeping the user's `mods/` folder clean.
-6. **Backward-compatible launcher config**: Existing `cosmetics_enabled` and `cosmetics_api_url` JSON config keys in `GraveLauncher` are reused for the GraveClient toggle and API URL override so existing configs migrate cleanly without breakage.
-7. **Skipped 1.8.9/Ornithe**: Focused on modern Fabric targets per Phase 1.6.
-8. **Kept `PolyPlus*` internal Kotlin class names in several files**: To avoid breaking internal mixins/reflection while completing the full mod ID, package, asset, config, and user-facing rebrand.
+Deleted (10 source/test files + 4 dead EOS/voice tests + 92 MB `natives/`):
+- `src/main/java/.../client/party/{EosRenderNative,EosRenderTap,FfmRenderTap,LwjglRenderTap}.java`
+- `src/main/kotlin/.../client/network/p2p/{EosRawUdpPacket,EosVoicechatClientSocket,EosVoicechatServerSocket,P2PVoicechatPlugin}.kt`
+- `src/main/java/.../mixin/compat/voicechat/MixinClientManager.java` (removed from `mixins.graveclient.json` & `build.gradle.kts`)
+- `src/test/kotlin/.../test/{SoundboardStreamTest,EosP2PSendFailureTest,EosSdkBridgeShutdownTest,JitterBufferTest,NoiseSuppressorTest}.kt`
+- `src/main/resources/natives/` (all EOS SDK binaries & `xaudio2_9redist.dll`)
+
+Minimal zero-dependency no-op stubs (retained only where disabled callers reference symbols):
+- `client/network/eos/EosRtcSupport.kt`
+- `client/network/eos/EosSdkBridge.kt`
+- `client/network/p2p/EosVoicechatBridge.kt`
+- `client/party/NoiseSuppressor.kt`
+- `client/party/PartyAudio.kt` (no Opus encoder/decoder; `DisabledOpusEncoder` returns 0)
+- `client/party/RtcVoice.kt`
+- `client/party/soundboard/SoundboardStream.kt`
+
+Confirmed: **0 imports** of `gg.sona.eos`, `de.maxhenkel`, or `io.github.jaredmdobson`; **0 EOS native binaries** anywhere in the repo.
 
 ---
 
-## Remaining Work (Needs Completion / Human Credentials)
+## Step 3 — Local Backend & Static Data Verification
 
-1. **Finish removing/stubbing remaining 14 files importing removed EOS/voicechat/audio SDKs** so `:26.4-fabric:build` and `:1.21.11-fabric:build` compile cleanly without `gg.sona:eos`, `voicechat-api`, `rnnoise4j`, or `concentus`:
-   - `client/party/EosRenderNative.java`, `EosRenderTap.java`, `FfmRenderTap.java`, `LwjglRenderTap.java`
-   - `client/network/eos/EosRtcSupport.kt`, `EosSdkBridge.kt`
-   - `client/network/p2p/EosRawUdpPacket.kt`, `EosVoicechatClientSocket.kt`, `EosVoicechatServerSocket.kt`, `P2PVoicechatPlugin.kt`
-   - `client/party/NoiseSuppressor.kt`, `PartyAudio.kt`, `RtcVoice.kt`, `soundboard/SoundboardStream.kt`
-   - (Also `src/test/kotlin/.../SoundboardStreamTest.kt`.)
-2. **Gradle build & Minecraft smoke test**:
-   - The earlier Gradle test build timed out fetching transitive `androidx` POMs from `maven.fabricmc.net` and was cancelled when switching to the stripping phase.
-   - Once item 1 is stubbed/removed, run `./gradlew :26.4-fabric:build` (and/or `:1.21.1-fabric:build`, `:1.21.11-fabric:build`) and run the in-game smoke test (wardrobe equip cape + hat against local `wrangler dev`, verify featured servers shows JPXSMP, verify no store/friends/parties UI).
-3. **Human-only account & deployment steps**:
-   - Create/log in to a free Cloudflare account, create D1 database (`npx wrangler d1 create graveclient`), set `database_id` in `backend/wrangler.toml`, apply `schema.sql`, and run `npm run deploy`.
-   - Update `DEFAULT_API_URL` in `GraveClientEndpoints.kt` with the deployed `workers.dev` URL.
-   - Enable GitHub Pages on `amardeeplakshkar/GraveClient` (serving `static/`).
-   - (Optional) Create a free-tier Sentry project and set `DSN` in `PolyPlusSentry.kt`.
-   - Publish built `graveclient-<version>+<mc>.jar` assets to GitHub Releases so `GraveLauncher` and `GraveClientUpdater` can download them automatically.
-   - Push `GraveClient` (`main`) and `GraveLauncher` (`graveclient`) branches when ready (no pushes were made).
+### `wrangler dev --local` + local D1 (`schema.sql` applied)
+
+| Test | Status | Response |
+|---|---|---|
+| `GET /health` | **PASS (200)** | `{"status":"ok","service":"graveclient-api","free_cosmetics":true}` |
+| `GET /v1/equipped/00000000-0000-0000-0000-000000000001` (unknown) | **PASS (200)** | `{"uuid":"00000000-0000-0000-0000-000000000001","equipped":{}}` |
+| `GET /v1/equipped/not-a-uuid` (invalid) | **PASS (400)** | `{"error":"invalid_uuid"}` |
+| `GET /v1/equipped/11111111-...` (seeded D1 row) | **PASS (200)** | `{"uuid":"11111111-...","equipped":{"cape":"graveclient_cape_gold","hat":"graveclient_hat_crown"}}` |
+| `POST /v1/equipped/batch` (mixed known + unknown) | **PASS (200)** | Returns only known player (`11111111-...`) |
+| `PUT /v1/equipped` (missing auth payload) | **PASS (400)** | `{"error":"invalid_auth_payload"}` |
+| `PUT /v1/equipped` (bad `serverId` prefix) | **PASS (400)** | `{"error":"invalid_auth_payload"}` |
+| `PUT /v1/equipped` (fake `serverId` → real Mojang `hasJoined` reject) | **PASS (401)** | `{"error":"mojang_verification_failed"}` |
+| `OPTIONS /v1/equipped` (CORS preflight) | **PASS (204)** | `Access-Control-Allow-Origin: *`, `GET, POST, PUT, OPTIONS` |
+| `GET /nonexistent` | **PASS (404)** | `{"error":"not_found"}` |
+
+### Direct Worker handler verification (`node:sqlite` D1 + mocked `fetch` for Mojang & catalog)
+
+| Test | Status | Response |
+|---|---|---|
+| `PUT /v1/equipped` (valid Mojang proof + valid catalog IDs) | **PASS (200)** | Persisted `cape` + `hat` |
+| `GET /v1/equipped/22222222-...` | **PASS (200)** | Returned persisted `{"cape":"graveclient_cape_gold","hat":"graveclient_hat_crown"}` |
+| `PUT /v1/equipped` (unknown cosmetic ID) | **PASS (400)** | `{"error":"unknown_cosmetic:not_in_catalog"}` |
+| `PUT /v1/equipped` (slot mismatch) | **PASS (400)** | `{"error":"slot_mismatch:graveclient_cape_gold"}` |
+| `PUT /v1/equipped` (4th write with `RATE_LIMIT_MAX_WRITES=3`) | **PASS (429)** | `{"error":"rate_limited"}` |
+
+*Note on real Mojang session write*: A live `hasJoined` success test requires an online authenticated Minecraft session token. Run manually once logged in via GraveLauncher with `-Dgraveclient.apiUrl=http://127.0.0.1:8787`, equip a cape + hat, and verify `GET /v1/equipped/<your-uuid>`.
+
+*Wrangler note*: Local run used `wrangler 3.114.17`, which printed a harmless fallback warning that `compatibility_date = "2026-01-01"` fell back to `2025-07-18`. Upgrading to `wrangler@4` removes the warning.
+
+### Static data validation
+
+- `static/data/servers.json`: valid JSON; entry `[0]` is **JPXSMP** (`jpxsmp.net`, `label: "Partner"`, `#FFD700` accent).
+- `static/data/news.json`: valid JSON.
+- `static/data/legal/tos.json`: valid JSON.
+- `static/data/bad-mods.json`: valid JSON.
+- `static/cosmetics/catalog.json`: valid JSON (`version: 1`, 4 items); all 4 referenced PNG textures exist in `static/cosmetics/textures/` and are non-empty.
+
+---
+
+## Step 4 — Smoke Test Status
+
+| Check | Status | Notes |
+|---|---|---|
+| Local Worker + static HTTP server startup | **PASS** | `:8787/health` 200 OK; `:8788/data/servers.json` 200 OK (339 bytes) |
+| Zero forbidden network endpoints in code/jar | **PASS** | Case-insensitive grep audit = 0 matches |
+| Full Gradle `:26.4-fabric:runClient` launch to main menu | **NOT COMPLETED (timeout)** | Stonecutter's aggregate `runClient` triggered configuration of `:1.8.9-ornithe` and hit the 120s shell timeout before MC launched. Needs manual interactive launch via `GraveLauncher` (copy `graveclient-2.7.12+26.4.jar` to `<launcher>/graveclient/graveclient-26.4.jar`) or `./gradlew :26.4-fabric:runClient` with a longer timeout. |
+| In-game visual checks (coffin logo/gold accent, no store/friends/parties UI, wardrobe equip + render, restart persistence, JPXSMP in Featured Servers, OneConfig settings) | **PENDING MANUAL RUN** | Ready to test immediately using the built `graveclient-2.7.12+26.4.jar` + local `wrangler dev`. |
+
+---
+
+## Step 5 — GraveLauncher End-to-End Check
+
+- Branch: `graveclient` (commit `aafa91f55`, off `master`).
+- `wrapper/grave-cosmetics-fabric.jar` deleted; replaced with `crates/backend/src/graveclient.rs`.
+- Auto-installs pinned `Fabric API`, `Fabric Language Kotlin`, `OneConfig`, `PolyCompose` with Maven SHA-1 verification.
+- Passes `-Dminecraft.launcher.brand=GraveClient`, `-Dminecraft.launcher.version=<CARGO_PKG_VERSION>`, `-Dgraveclient.launcher=graveclient`, and optional `-Dgraveclient.apiUrl=<url>`.
+- `cargo test -p backend`: **9/9 passed**.
+- `cargo check -p frontend -p grave_launcher`: **0 errors** (8.19s).
+- `crates/backend/src/discord_rpc.rs`: **0 diff lines** vs `master`.
+
+---
+
+## Final Grep Audit (`GraveClient/src/`, case-insensitive)
+
+Patterns checked: `polyfrost.org`, `sentry.io`, `o4511714343124992`, `c480e4c64ce55c006da8e1213e4d1eb5`, `aabe44fc0a0d44018e62a0f9e5258df9`, `8c5ac0222b2d482b93266380379f8ce4`, `a2bda6c9ef96449d8f9bdfc5da802691`, `xyza7891`, `63otFXsi5`, `Yg0LrWER`, `paynow`, `DataStorageV2`.
+- Result: **0 matches**.
+- Caught & fixed one uppercase match (`PLUS.Polyfrost.ORG`) in `PrivacyGateHostTest.kt` during Step 2.
+- `LICENSE.md` (GPL-3.0) and Polyfrost attribution in `fabric.mod.json` retained.
+
+*Build-time note:* `settings.gradle.kts` / `build.gradle.kts` still reference `repo.polyfrost.org` strictly at **build time** to fetch unmodified released `OneConfig`, `PolyCompose`, `plusrenderer`, and `MediaSession` artifacts.
+
+---
+
+## Autonomous Decisions
+
+1. Package root `io.github.amardeeplakshkar.graveclient` matches `GraveLauncher` conventions.
+2. Kept minimal no-op stubs for 7 EOS/voice files instead of force-deleting entangled disabled packages, eliminating all removed SDK dependencies and passing `compileKotlin`, `compileJava`, `detektMain`, and `test`.
+3. Deleted 4 dead EOS/voice unit tests (`EosP2PSendFailureTest`, `EosSdkBridgeShutdownTest`, `JitterBufferTest`, `NoiseSuppressorTest`) that asserted removed SDK behavior.
+4. Fixed 5 Java mixin class-name references (`GraveClientLobbyScreen`/`GraveClientPauseScreen` → `PolyPlusLobbyScreen`/`OneClientPauseScreen`) from the earlier rename pass, including `MixinConfirmDisconnectScreen` and `MixinComposeScreen` for older MC targets.
+5. Reused `GraveLauncher`'s existing `cosmetics_enabled`/`cosmetics_api_url` config keys for backward compatibility.
+6. Added D1-based write rate limiting in `backend/src/index.ts` so no separate KV namespace is needed on Cloudflare's free tier.
+7. Kept `1.8.9/Ornithe` skipped; built and verified `26.4-fabric` (the repo's active Stonecutter target).
+
+---
+
+## Remaining Human-Only Steps (in order)
+
+1. **Create a free Cloudflare account** (no card needed for Workers + D1 free tier).
+2. **Create D1 DB, apply schema, and deploy Worker**:
+   ```bash
+   cd /home/amardeep/Applications/GraveClient/backend
+   npx wrangler login
+   npx wrangler d1 create graveclient
+   # Paste the returned database_id into backend/wrangler.toml
+   npm run db:init:remote
+   npm run deploy
+   ```
+3. **Enable GitHub Pages** for `static/` (repo **Settings → Pages** → serve from `main` or a dedicated `gh-pages` branch / Cloudflare Pages project). Verify:
+   - `https://amardeeplakshkar.github.io/GraveClient/data/servers.json`
+   - `https://cdn.jsdelivr.net/gh/amardeeplakshkar/GraveClient@main/static/cosmetics/catalog.json`
+4. **Set `DEFAULT_API_URL`** in `src/main/kotlin/io/github/amardeeplakshkar/graveclient/GraveClientEndpoints.kt` to your deployed `https://graveclient-api.<subdomain>.workers.dev` URL (and rebuild).
+5. **(Optional) Sentry free-tier DSN**: create a free Sentry project and paste the DSN into `DSN` in `src/main/kotlin/io/github/amardeeplakshkar/graveclient/client/PolyPlusSentry.kt` (blank = disabled).
+6. **Run the interactive in-game smoke test** (wardrobe equip cape + hat, verify persistence via `GET /v1/equipped/<uuid>`, confirm JPXSMP Partner entry, confirm no store/friends/parties UI, verify OneConfig settings).
+7. **Publish built jars to GitHub Releases** on `amardeeplakshkar/GraveClient` (e.g. `graveclient-2.7.12+26.4.jar`) so `GraveLauncher` and `GraveClientUpdater` auto-download them.
+8. **Push branches when ready**:
+   ```bash
+   cd /home/amardeep/Applications/GraveClient && git push origin main
+   cd /home/amardeep/Applications/GraveLauncher && git push -u origin graveclient
+   ```
