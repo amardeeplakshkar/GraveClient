@@ -10,11 +10,10 @@ import java.net.URI
  */
 object GraveClientEndpoints {
     /**
-     * Cloudflare Worker equipped-cosmetics API base URL.
-     * TODO(GraveClient): Replace placeholder subdomain after running `wrangler deploy` in backend/.
+     * Cloudflare Worker equipped-cosmetics API base URL (live on Cloudflare free tier).
      * Override at runtime with `-Dgraveclient.apiUrl=http://127.0.0.1:8787`.
      */
-    const val DEFAULT_API_URL = "https://graveclient-api.YOUR_SUBDOMAIN.workers.dev"
+    const val DEFAULT_API_URL = "https://graveclient-api.graveclient.workers.dev"
 
     /**
      * Static data base URL (GitHub Pages / Cloudflare Pages).
